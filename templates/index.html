@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetaScan | Diabetes Risk Assessment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">DiabetaScan</div>
+        <nav>
+   <a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#dataset">Dataset</a>
+<a href="#performance">Performance</a>
+<a href="#how-it-works">How It Works</a>
+<a href="#assessment">Assessment</a>
+<a href="#history">History</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">AI-POWERED HEALTHCARE PROJECT</p>
+
+            <h1>Understand Diabetes Risk with AI</h1>
+
+            <p>
+                An academic machine learning prototype
+                for exploring diabetes risk assessment.
+            </p>
+
+            <a href="#assessment" class="primary-btn">
+                Start Assessment
+            </a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About DiabetaScan</h2>
+        <p>
+            DiabetaScan is an AI-powered academic prototype
+            developed using Python, Flask and Machine Learning.
+            It demonstrates how a trained model can estimate
+            diabetes-related risk from selected input features.
+        </p>
+    </section>
+
+<!-- DATASET INFORMATION SECTION -->
+
+<section class="dataset" id="dataset">
+
+    <h2>Dataset Information</h2>
+
+    <p class="section-description">
+        Information about the dataset used in this academic project.
+    </p>
+
+    <div class="dataset-container">
+
+        <div class="dataset-card">
+            <h3>768</h3>
+            <p>Total Records</p>
+        </div>
+
+        <div class="dataset-card">
+            <h3>8</h3>
+            <p>Input Features</p>
+        </div>
+
+        <div class="dataset-card">
+            <h3>2</h3>
+            <p>Output Classes</p>
+        </div>
+
+    </div>
+
+    <p class="dataset-note">
+        Dataset: Pima Indians Diabetes Dataset.
+        This dataset is used for academic machine learning experiments.
+        Its results should not be interpreted as clinical evidence.
+    </p>
+
+</section>
+
+<!-- MODEL PERFORMANCE SECTION -->
+
+<section class="performance" id="performance">
+
+    <h2>Model Performance</h2>
+
+    <p class="section-description">
+        Evaluation results of the trained Logistic Regression model.
+    </p>
+
+    <div class="performance-container">
+
+        <div class="performance-card">
+            <h3>73.38%</h3>
+            <p>Accuracy</p>
+        </div>
+
+        <div class="performance-card">
+            <h3>61.40%</h3>
+            <p>Precision</p>
+        </div>
+
+        <div class="performance-card">
+            <h3>64.81%</h3>
+            <p>Recall</p>
+        </div>
+
+        <div class="performance-card">
+            <h3>63.06%</h3>
+            <p>F1-Score</p>
+        </div>
+
+        <div class="performance-card">
+            <h3>81.30%</h3>
+            <p>ROC-AUC</p>
+        </div>
+
+    </div>
+
+    <p class="performance-note">
+        Metrics are from one held-out test set.
+        They represent academic model evaluation, not clinical accuracy
+        or real-world diagnostic performance.
+    </p>
+
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+
+<section class="how-it-works" id="how-it-works">
+
+    <h2>How DiabetaScan Works</h2>
+
+    <p class="section-description">
+        A simple overview of the machine learning workflow.
+    </p>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Enter Data</h3>
+            <p>
+                Enter the required eight input features
+                in the assessment form.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Data Processing</h3>
+            <p>
+                The trained machine learning pipeline
+                processes the submitted input.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Model Prediction</h3>
+            <p>
+                Logistic Regression estimates a
+                probability for the positive class.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">04</div>
+            <h3>View Result</h3>
+            <p>
+                The application displays the model's
+                estimated category and probability.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+    <section class="assessment" id="assessment">
+
+        <h2>Risk Assessment</h2>
+
+        <p class="section-description">
+            Enter all eight input values to test the model.
+        </p>
+
+        <form id="predictionForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Pregnancies</label>
+                    <input type="number" name="Pregnancies"
+                           min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Glucose</label>
+                    <input type="number" name="Glucose"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Blood Pressure</label>
+                    <input type="number" name="BloodPressure"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Skin Thickness</label>
+                    <input type="number" name="SkinThickness"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Insulin</label>
+                    <input type="number" name="Insulin"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>BMI</label>
+                    <input type="number" name="BMI"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Diabetes Pedigree Function</label>
+                    <input type="number"
+                           name="DiabetesPedigreeFunction"
+                           min="0" step="any" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="Age"
+                           min="0" step="1" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+    Result
+</button>
+<button type="reset" class="reset-btn">
+    Reset Form
+</button>
+
+        </form>
+
+        
+<div id="result" class="result-box" hidden>
+    <h3>Model Result</h3>
+
+    <p id="resultMessage"></p>
+
+    <p id="resultProbability"></p>
+
+    <div class="progress-container">
+        <div id="probabilityBar" class="progress-bar"></div>
+    </div>
+
+    <p class="result-disclaimer">
+        Educational prototype only. This output is not
+        a medical diagnosis and should not guide healthcare decisions.
+    </p>
+</div>
+
+
+    </section>
+
+<section class="history-section" id="history">
+    <h2>Prediction History</h2>
+
+    <p class="section-description">
+        View prediction results generated during this session.
+    </p>
+
+    <div class="history-container">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Model Result</th>
+                    <th>Probability</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyBody">
+                <tr>
+                    <td colspan="3">No predictions yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+   
+<!-- PROFESSIONAL FOOTER -->
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+            <h2>DiabetaScan</h2>
+            <p>
+                An academic AI-powered diabetes risk
+                assessment prototype developed using
+                Python, Flask and Machine Learning.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#dataset">Dataset</a>
+            <a href="#performance">Performance</a>
+            <a href="#assessment">Assessment</a>
+        </div>
+
+        <div class="footer-project">
+            <h3>Project Information</h3>
+            <p>Project: DiabetaScan</p>
+            <p>Technology: Python, Flask, ML</p>
+            <p>Model: Logistic Regression</p>
+            <p>Project Type: Academic</p>
+        </div>
+
+    </div>
+
+    <div class="footer-disclaimer">
+        <p>
+            <strong>Disclaimer:</strong>
+            This project is developed for educational
+            and research demonstration purposes only.
+            It is not a medical diagnostic tool.
+            Do not use its predictions for healthcare decisions.
+        </p>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 DiabetaScan | Academic Project</p>
+    </div>
+
+</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
