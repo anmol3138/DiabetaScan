@@ -27,15 +27,18 @@ def get_db_connection():
         port=int(os.getenv("DB_PORT", "3306")),
         user=os.getenv("DB_USER", "root"),
         password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME", "diabetascan_db")
+        database=os.getenv("DB_NAME", "diabetascan_db"),
+        connection_timeout=5
     )
 
 
+# Home Page
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
+# Health Check API
 @app.route("/health")
 def health():
     return jsonify({
@@ -44,6 +47,7 @@ def health():
     })
 
 
+# Model Information API
 @app.route("/model-info")
 def model_info():
     return jsonify({
@@ -54,6 +58,7 @@ def model_info():
     })
 
 
+# Prediction API
 @app.route("/predict", methods=["POST"])
 def predict():
 
@@ -64,10 +69,15 @@ def predict():
             "error": "Please provide valid JSON input"
         }), 400
 
+    # Validate input data
     try:
         values = []
 
         for feature in features:
+
+            if feature not in data:
+                raise ValueError()
+
             value = float(data[feature])
 
             if not math.isfinite(value) or value < 0:
@@ -77,12 +87,20 @@ def predict():
 
     except (KeyError, TypeError, ValueError):
         return jsonify({
-            "error": "All 8 features must contain valid non-negative numbers"
+            "status": "error",
+            "error": "All 8 features must contain valid non-negative numbers."
         }), 400
 
-    input_df = pd.DataFrame([values], columns=features)
+    # Prepare input for ML model
+    input_df = pd.DataFrame(
+        [values],
+        columns=features
+    )
 
-    probability = float(model.predict_proba(input_df)[0][1])
+    # Generate prediction
+    probability = float(
+        model.predict_proba(input_df)[0][1]
+    )
 
     prediction = int(probability >= threshold)
 
@@ -92,9 +110,14 @@ def predict():
         else "Lower model-estimated risk category"
     )
 
-    estimated_probability = round(probability * 100, 2)
+    estimated_probability = round(
+        probability * 100, 2
+    )
 
-    # Save prediction result in MySQL
+    # Save prediction in MySQL
+    connection = None
+    cursor = None
+
     try:
         connection = get_db_connection()
         cursor = connection.cursor()
@@ -112,15 +135,23 @@ def predict():
 
         connection.commit()
 
-        cursor.close()
-        connection.close()
-
     except mysql.connector.Error:
-        app.logger.exception("MySQL prediction history save failed")
+        app.logger.exception(
+            "MySQL prediction history save failed"
+        )
+
         return jsonify({
             "error": "Prediction generated, but database saving failed."
         }), 500
 
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if connection is not None and connection.is_connected():
+            connection.close()
+
+    # Return prediction response
     return jsonify({
         "status": "success",
         "prediction": prediction,
@@ -134,5 +165,65 @@ def predict():
     })
 
 
+# Prediction History API
+@app.route("/history", methods=["GET"])
+def history():
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+
+        cursor = connection.cursor(dictionary=True)
+
+        query = """
+            SELECT id, created_at, model_result, probability
+            FROM prediction_history
+            ORDER BY id DESC
+        """
+
+        cursor.execute(query)
+
+        records = cursor.fetchall()
+
+        # Convert database values into JSON-compatible values
+        for record in records:
+
+            if record["created_at"] is not None:
+                record["created_at"] = (
+                    record["created_at"].strftime(
+                        "%Y-%m-%d %H:%M:%S"
+                    )
+                )
+
+            if record["probability"] is not None:
+                record["probability"] = float(
+                    record["probability"]
+                )
+
+        return jsonify({
+            "status": "success",
+            "history": records
+        })
+
+    except mysql.connector.Error:
+        app.logger.exception(
+            "Unable to fetch prediction history"
+        )
+
+        return jsonify({
+            "error": "Unable to fetch prediction history"
+        }), 500
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if connection is not None and connection.is_connected():
+            connection.close()
+
+
+# Run Flask Application
 if __name__ == "__main__":
     app.run(debug=True)

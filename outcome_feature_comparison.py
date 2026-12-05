@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 # Load cleaned dataset
 df = pd.read_csv("dataset/diabetes_cleaned.csv")
 
-# Features to compare
+# Features for comparison
 features = [
     "Glucose",
     "BMI",
@@ -13,24 +13,28 @@ features = [
     "BloodPressure"
 ]
 
-# Create comparison plots
+# Create 2x2 subplot figure
 fig, axes = plt.subplots(2, 2, figsize=(12, 8))
 
-for feature, ax in zip(features, axes.flatten()):
+axes = axes.flatten()
 
-    group_0 = df[df["Outcome"] == 0][feature].dropna()
-    group_1 = df[df["Outcome"] == 1][feature].dropna()
+# Compare each feature by Outcome
+for i, feature in enumerate(features):
 
-    ax.boxplot(
-        [group_0, group_1],
+    df.boxplot(
+        column=feature,
+        by="Outcome",
+        ax=axes[i],
         tick_labels=["Outcome 0", "Outcome 1"]
     )
 
-    ax.set_title(feature + " by Outcome")
-    ax.set_ylabel(feature)
-    ax.set_xlabel("Outcome Class")
+    axes[i].set_title(f"{feature} by Outcome")
+    axes[i].set_xlabel("Outcome Class")
+    axes[i].set_ylabel(feature)
 
+# Main title
 plt.suptitle("Outcome-wise Feature Comparison")
+
 plt.tight_layout()
 
 # Save chart
